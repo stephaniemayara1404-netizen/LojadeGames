@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Produto } from './produto/entities/produto.entity';
-import { Produto}
+import { ProdutoModule } from './produto/service/produto.module';
+import { CategoriaModule } from './categoria/categoria.module';
 
 @Module({
   imports: [
@@ -12,15 +12,12 @@ import { Produto}
       username: 'root',
       password: 'root',
       database: 'db_lojagames',
-      entities: [Produto],
+      autoLoadEntities: true,
       synchronize: true,
-      logging: true,
     }),
+
     ProdutoModule,
+    CategoriaModule,
   ],
-  controllers: [],
-  providers: [],
 })
 export class AppModule {}
-
-
